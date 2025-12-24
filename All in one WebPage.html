@@ -1,0 +1,1154 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Transport Management - Krishna Prasad Adhikari </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #2c3e50; 
+            --secondary: #3498db; 
+            --limegreen: #27D507; 
+            --accent: #e74c3c; 
+            --light: #ecf0f1; 
+            --dark: #2c3e50; 
+            --success: #27ae60; 
+            --warning: #f39c12; 
+            --info: #17a2b8; 
+            --pink: #FF1493; 
+            --gold: #FDBD01;
+        }
+        
+        * {
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--primary);
+            line-height: 1.6;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .shining-text {
+            background: linear-gradient(90deg, var(--limegreen), var(--light), var(--limegreen));
+            background-size: 300% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shine 2s linear infinite;
+            font-weight: 700;
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+        }
+        
+        @keyframes shine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content { 
+            position: relative; 
+            z-index: 1; 
+            padding: 0 1rem;
+        }
+
+        h1 { 
+            font-size: 2.5rem; 
+            margin-bottom: 0.5rem; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            color: white; 
+            font-size: 1.3rem; 
+            font-family: Calibri, sans-serif;
+            margin-bottom: 1.5rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .marquee-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem 0;
+            margin-top: 1rem;
+        }
+        
+        marquee {
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 0;
+            flex-grow: 1;
+        }
+        
+        .content-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+            padding: 2rem;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--info), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        
+        .back-to-top:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-research {
+            background: linear-gradient(135deg, var(--info), #138496);
+        }
+        
+        .btn-research:hover {
+            background: linear-gradient(135deg, #138496, var(--info));
+        }
+        
+        .btn-active {
+            background: linear-gradient(135deg, var(--limegreen), #1e9c0e);
+            box-shadow: 0 0 10px rgba(39, 213, 7, 0.5);
+        }
+        
+        /* Content Styles */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        h2 {
+            font-size: 2rem; 
+            margin: 0 0 1rem; 
+            color: var(--primary); 
+            border-bottom: 2px solid var(--secondary); 
+            padding-bottom: 0.5rem; 
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        h3 {
+            font-size: 1.5rem; 
+            margin: 1.5rem 0 0.5rem; 
+            color: var(--secondary); 
+        }
+        
+        h4 {
+            font-size: 1.3rem; 
+            margin: 1.2rem 0 0.5rem; 
+            color: var(--info); 
+            display: flex;
+            align-items: center;
+        }
+        
+        h4 i {
+            margin-right: 10px;
+        }
+        
+        h5 {
+            font-size: 1.1rem; 
+            margin: 1rem 0 0.5rem; 
+            color: var(--primary); 
+            display: flex;
+            align-items: center;
+        }
+        
+        h5 i {
+            margin-right: 8px;
+        }
+        
+        p {
+            margin-bottom: 1rem; 
+        }
+        
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Card Styles */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .card .tech-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Tech Features */
+        .tech-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 3px solid var(--success);
+        }
+        
+        .feature h5 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature h5 i {
+            margin-right: 8px;
+            color: var(--success);
+        }
+        
+        /* Tech Detail */
+        .tech-detail {
+            background-color: rgba(23, 162, 184, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--info);
+        }
+        
+        .application-example {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--warning);
+        }
+        
+        /* Metrics */
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .metric {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+        
+        /* Pros Cons */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .pros, .cons {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .pros {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 4px solid var(--success);
+        }
+        
+        .cons {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .pros h3, .cons h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pros h3 i {
+            color: var(--success);
+            margin-right: 12px;
+        }
+        
+        .cons h3 i {
+            color: var(--accent);
+            margin-right: 12px;
+        }
+        
+        /* Case Study */
+        .case-study {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* References */
+        .reference {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+        
+        .reference:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .reference a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .reference a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Lists */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        strong {
+            color: var(--primary);
+        }
+        
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { 
+                font-size: 2rem; 
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .nav-buttons {
+                gap: 0.3rem;
+            }
+            
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            marquee {
+                font-size: 0.8rem;
+            }
+            
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { 
+                font-size: 1.7rem; 
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 90%;
+                justify-content: center;
+            }
+            
+            .metrics {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-traffic-light"></i> AI in Traffic Management</h1>
+            <p class="tagline">
+                Concerned about sustainable future! <br>You are in the right place.
+            </p>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-research btn-active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="btn btn-research" data-page="intro">
+                    <i class="fas fa-rocket"></i> Introduction
+                </a>
+                <a href="#" class="btn btn-research" data-page="tech">
+                    <i class="fas fa-robot"></i> AI Technologies
+                </a>
+                <a href="#" class="btn btn-research" data-page="cases">
+                    <i class="fas fa-globe-americas"></i> Global Cases
+                </a>
+                <a href="#" class="btn btn-research" data-page="procons">
+                    <i class="fas fa-balance-scale"></i> Pros & Cons
+                </a>
+                <a href="#" class="btn btn-research" data-page="sustainability">
+                    <i class="fas fa-tree"></i> Sustainability
+                </a>
+                <a href="#" class="btn btn-research" data-page="resources">
+                    <i class="fas fa-book"></i> Resources
+                </a>
+            </div>
+        </div>
+        <div class="marquee-container">
+            <marquee>
+                <b>
+       🌟 AI technologies can reduce traffic congestion by up to 30% and decrease GHG emissions by 16% according to recent studies 
+       🌟 AI technologies offer transformative potential for sustainable urban mobility 
+       🌟 Case studies demonstrate AI can reduce waiting times by 33% 
+       🌟 AI deployment with core value of sustainability goals should align with UN development goals 🌟
+                </b>
+            </marquee>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content-container">
+            <!-- Home Content -->
+            <div id="home-content" class="page-content active">
+                <section id="about">
+                    <h2><i class="fas fa-home"></i> About</h2>
+                    <div class="content">
+                        <p>The key idea of developing this website is to converge the use of <b>Artificial Intelligence (AI)</b> and concerns of
+                        <b>
+                       Sustainable Practices
+                        </b></P><p><b>
+                         Sustainability is not a rocket science, its all about individual contribution and understanding of the environment around. </b></p>
+<p>
+The convergence of sustainability and AI in traffic management creates smarter, greener cities. AI optimizes traffic flow, reduces congestion, and minimizes emissions while promoting public transport. This synergy addresses environmental concerns through data-driven solutions, aligning urban mobility with 
+<a href="https://www.un.org/sustainabledevelopment/sustainable-development-goals" target="_blank">
+UN Sustainable Development Goals 
+</a>
+for a cleaner, more efficient future.Additional research and references have been included to provide a comprehensive overview of AI applications in traffic management.</p>
+                        <p>
+                        Explore the application of AI in traffic management and examine both the potential benefits and challenges of implementation for better management system.
+                        </p>
+                        <h3><i class="fas fa-lightbulb"></i>Aim: </h3>
+                        <p>
+                        To provide resources for in-depth insights and solutions. This Is Your Deep-Dive Resource site. This site is a dedicated resource for those who are ready to move towards shaping our collective sustainable future.
+                        </p>
+
+                        <a href="supporting file/Christchurch Report.pdf" class="btn" target="_blank">Research Report for Christchurch New Zealand</a>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Introduction Content -->
+            <div id="intro-content" class="page-content">
+                <section id="introduction">
+                    <h2><i class="fas fa-info-circle"></i> Introduction to AI in Traffic Management</h2>
+                    <p>
+                        <strong>Artificial intelligence </strong>(AI; Yigitcanlar & Cugurullo, 2020) 
+                        is one of a vast field of technologies where it simulates the cognitive skills from human kind
+                        with the help of data feeds. It has the capacity to make sense out of the data and the power
+                        to make decisions without being supervised.
+                        <strong>Machine learning </strong>(ML; Mohsen, 2024) 
+                        are the crucial element of smart urban management with the use of extensive
+                        big datasets to examine and generate actionable insights.
+                    </p>
+                    <p>
+                        Artificial Intelligence (AI) and Machine Learning (ML) technologies offer transformative potential for optimizing traffic management systems (Mohsen, 2024; Yigitcanlar & Cugurullo, 2020). These technologies can analyze vast datasets, predict traffic patterns, detect incidents in real-time, and adapt traffic control systems dynamically to reduce congestion and improve safety.
+                        These technologies are recognized as the recent transformative forceps to manage urban challenges, particularly in traffic managements and control system by many smart cities around the world. The potential of AI in transport management is to ease congestion, reduce private car use, prioritize public transport and lower GHG emissions. AI can pre-determine and predict traffic risks to manage efficiently and offers transformative benefits for sustainable future and human well-being for all.
+                    </p>
+
+                    <div class="tech-detail">
+                        <h4><i class="fas fa-lightbulb"></i> Why AI for Traffic Management?</h4>
+                        <p>Traditional traffic management systems rely on fixed-time signal controls and manual monitoring, which are inefficient in adapting to dynamic traffic conditions. AI systems can:</p>
+                        <ul>
+                            <li>Process real-time data from multiple sources such as sensors, cameras, and Global Positioning System (GPS)</li>
+                            <li>Predict traffic patterns and congestion before they occur</li>
+                            <li>Automatically adjust signal timings to optimize the traffic flow</li>
+                            <li>Detect and respond to incidents faster than human operators</li>
+                            <li>Learn and improve over time as more data is collected</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- AI Technologies Content -->
+            <div id="tech-content" class="page-content">
+                <section id="ai-technologies">
+                    <h2><i class="fas fa-microchip"></i> AI Technologies in Traffic Management</h2>
+                    <p>
+                        According to ElSahly and Abdelfatah (2022), various AI and ML technologies are being deployed in traffic management systems worldwide. These technologies can be categorized based on their functions and applications such as Automatic Incident Detection (AID), Artificial Neural Networks (ANNs), Support Vector Machines (SVM), Reinforcement Learning (RL), Digital Twins (DT), and Predictive Analytics (PA):
+                    </p>
+                    
+                    <div class="card-container">
+                        <div class="card">
+                            <div class="tech-icon">
+                                <i class="fas fa-car-crash"></i>
+                            </div>
+                            <h3>Automatic Incident Detection (AID)</h3>
+                            <p>Systems that use sensors and cameras to detect traffic incidents in real-time, triggering alerts and responses.</p>
+                            <a href="https://doi.org/10.3390/su142214859" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature">
+                                    <h5><i class="fas fa-camera"></i> Data Sources</h5>
+                                    <p>Surveillance cameras, inductive loops, radar sensors</p>
+                                </div>
+                                <div class="feature">
+                                    <h5><i class="fas fa-bell"></i> Alert Types</h5>
+                                    <p>Accidents, stopped vehicles, congestion, wrong-way drivers</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="tech-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3> Artificial Neural Networks (ANNs)</h3>
+                            <p>Computational models that mimic the human brain to recognize patterns in traffic data and predict flow conditions.</p>
+                            <a href="https://doi.org/10.3390/su131910704" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature">
+                                    <h5><i class="fas fa-project-diagram"></i> Architecture</h5>
+                                    <p>Multi-layer perceptrons, convolutional networks, recurrent networks</p>
+                                </div>
+                                <div class="feature">
+                                    <h5><i class="fas fa-chart-line"></i> Applications</h5>
+                                    <p>Traffic flow prediction, congestion forecasting, origin-destination estimation</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="tech-icon">
+                                <i class="fas fa-vector-square"></i>
+                            </div>
+                            <h3> Support Vector Machines (SVM)</h3>
+                            <p>Machine learning models used for classifying traffic patterns and detecting anomalies in traffic flow.</p>
+                            <a href="https://doi.org/10.3390/su14106306" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature">
+                                    <h5><i class="fas fa-sitemap"></i> Methodology</h5>
+                                    <p>Finds optimal hyperplane to separate traffic patterns into classes</p>
+                                </div>
+                                <div class="feature">
+                                    <h5><i class="fas fa-tachometer-alt"></i> Performance</h5>
+                                    <p>High accuracy in incident detection with proper feature selection</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="tech-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3> Reinforcement Learning (RL)</h3>
+                            <p>AI systems that learn optimal traffic control strategies through trial and error interactions with the environment.</p>
+                            <a href="https://doi.org/10.3390/su17083383" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature">
+                                    <h5><i class="fas fa-robot"></i> Approach</h5>
+                                    <p>Agent learns policy to maximize cumulative reward (e.g., minimize delays)</p>
+                                </div>
+                                <div class="feature">
+                                    <h5><i class="fas fa-traffic-light"></i> Applications</h5>
+                                    <p>Adaptive traffic signal control, ramp metering, route guidance</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="tech-icon">
+                                <i class="fas fa-clone"></i>
+                            </div>
+                            <h3> Digital Twins (DT)</h3>
+                            <p>Virtual replicas of physical transportation networks that simulate traffic conditions and test optimization strategies.</p>
+                            <a href="https://doi.org/10.3390/su17104391" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature">
+                                    <h5><i class="fas fa-database"></i> Data Integration</h5>
+                                    <p>Real-time sensor data, historical patterns, weather information</p>
+                                </div>
+                                <div class="feature">
+                                    <h5><i class="fas fa-vial"></i> Use Cases</h5>
+                                    <p>Scenario testing, predictive maintenance, evacuation planning</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="tech-icon"> <i class="fas fa-chart-bar"></i> </div>
+                            <h3> Predictive Analytics (PA)</h3>
+                            <p>Using historical and real-time data with models like LSTM and ARIMA to forecast traffic congestion.</p>
+                            <a href="https://doi.org/10.3390/su12020646" class="btn btn-research" target="_blank">Read Research</a>
+                            
+                            <div class="tech-features">
+                                <div class="feature"> <h5><i class="fas fa-clock"></i> Time Series Models</h5><p>LSTM, ARIMA, Prophet for short-term and long-term forecasting</p></div>
+                                <div class="feature"><h5><i class="fas fa-map-marked-alt"></i> Spatial Models</h5><p>Graph Neural Networks (GNNs) for network-wide predictions</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Technology Information -->
+                    <h3>Research Analysis</h3>
+                    <div id="aid-details" class="tech-detail">
+                        <h4><i class="fas fa-car-crash"></i> Automatic Incident Detection (AID) - Detailed Analysis</h4>
+                        <p>AID systems automatically detect traffic incidents such as accidents, breakdowns, or debris on roadways. These systems use various algorithms to analyze real-time traffic data and identify anomalies that indicate incidents.</p>
+                        
+                        <div class="application-example">
+                            <h5><i class="fas fa-desktop"></i> Implementation Example</h5>
+                            <p>The California Department of Transportation (Caltrans) uses an AID system that processes data from over 25,000 loop detectors. The system automatically alerts traffic management centers when incidents are detected, reducing response times by up to 60%.</p>
+                        </div>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">30-60%</div>
+                                <div class="metric-label">Faster Detection</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">5-15%</div>
+                                <div class="metric-label">Reduced Secondary Accidents</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">85-95%</div>
+                                <div class="metric-label">Detection Rate</div>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Key Algorithms:</strong> California Algorithm, McMaster Algorithm, Low-pass Filter Algorithm, and modern ML-based approaches.</p>
+                        <p><strong>Performance Metrics:</strong> Detection Rate (DR), False Alarm Rate (FAR), Mean Time to Detect (MTTD).</p>
+
+                        <a href="https://doi.org/10.3390/su142214859" class="btn btn-research" target="_blank">Read Research</a>
+                    </div>
+                    
+                    <div id="ann-details" class="tech-detail">
+                        <h4><i class="fas fa-brain"></i> Artificial Neural Networks (ANNs) - Detailed Analysis</h4>
+                        <p>ANNs are computational models inspired by biological neural networks. They consist of interconnected nodes (neurons) organized in layers that can learn complex patterns from data.</p>
+                        
+                        <div class="application-example">
+                            <h5><i class="fas fa-desktop"></i> Implementation Example</h5>
+                            <p>Researchers at the University of Minnesota developed an ANN-based system that predicts travel times on freeways with 92% accuracy using data from loop detectors and weather conditions.</p>
+                        </div>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">85-95%</div>
+                                <div class="metric-label">Prediction Accuracy</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">5-15 min</div>
+                                <div class="metric-label">Prediction Horizon</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">10-30%</div>
+                                <div class="metric-label">Better Than Traditional Methods</div>
+                            </div>
+                        </div> 
+                        <p><strong>Architecture Types:</strong> Feedforward Networks, Recurrent Neural Networks (RNNs), Convolutional Neural Networks (CNNs).</p>
+                        <p><strong>Training Methods:</strong> Backpropagation, Stochastic Gradient Descent, Adam Optimizer.</p>
+
+                        <a href="https://doi.org/10.3390/su131910704" class="btn btn-research" target="_blank">Read Research</a>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Global Case Studies Content -->
+            <div id="cases-content" class="page-content">
+                <section id="global-cases">
+                    <h2><i class="fas fa-globe-americas"></i> Global Case Studies</h2>
+                    <p>Providing valuable insights from several cities worldwide, having successfully implemented AI in their traffic management systems:</p>
+                    
+                    <div class="case-study">
+                        <h4><i class="fas fa-map-marker-alt"></i> Toronto, Canada</h4>
+                        <p>
+                            The Automatic Processing of Incident Detection (APID) algorithm was tested under various traffic conditions, demonstrating efficient AI mechanisms for incident detection and traffic wave analysis.
+                        </p>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">94%</div>
+                                <div class="metric-label">Detection Rate</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">2.1%</div>
+                                <div class="metric-label">False Alarm Rate</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">45 sec</div>
+                                <div class="metric-label">Mean Detection Time</div>
+                            </div>
+                        </div>
+                        <p><strong>Technologies Used:</strong> APID algorithm, inductive loop detectors, surveillance cameras.</p>
+                        <a href="https://doi.org/10.3390/su17083383" target="_blank" class="btn btn-research">Read Research</a>
+                    </div>
+                    
+                    <div class="case-study">
+                        <h4><i class="fas fa-map-marker-alt"></i> Belgrade, Serbia</h4>
+                        <p>Implementation of reinforcement learning and predictive analytics resulted in significant improvements across multiple metrics.</p>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">33%</div>
+                                <div class="metric-label">Reduced Waiting Times</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">16%</div>
+                                <div class="metric-label">Decrease in GHG Emissions</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">30%</div>
+                                <div class="metric-label">Improvement in Traffic Safety</div>
+                            </div>
+                        </div>
+                        <p><strong>Technologies Used:</strong> Reinforcement Learning, Predictive Analytics, LSTM, ARIMA models.</p>
+                        <a href="https://doi.org/10.3390/su17083383" target="_blank" class="btn btn-research">Read Research</a>                
+                    </div>
+                    
+                    <div class="case-study">
+                        <h4><i class="fas fa-map-marker-alt"></i> Singapore</h4>
+                        <p>Singapore's smart traffic light system uses AI-based algorithms that collect data from vehicle sensors, cameras and mobile apps to actively adjust signal changes.</p>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <div class="metric-value">25%</div>
+                                <div class="metric-label">Reduction in Journey Times</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">15%</div>
+                                <div class="metric-label">Fuel Savings</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">20%</div>
+                                <div class="metric-label">Emissions Reduction</div>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Technologies Used:</strong> AI-based traffic light algorithms, vehicle sensors, mobile apps.</p>
+                        <a href="https://doi.org/10.3390/su16188279" target="_blank" class="btn btn-research">Read Research</a>                
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Pros & Cons Content -->
+            <div id="procons-content" class="page-content">
+                <section id="pros-cons">
+                    <h2>
+                        <i class="fas fa-balance-scale"></i>
+                        Advantages and Disadvantages of AI in Traffic Management
+                    </h2>
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h3><i class="fas fa-thumbs-up"></i> Advantages</h3>
+                            <ul>
+                                <li><strong>Reduced Congestion:</strong> AI systems can optimize traffic flow, reducing delays by up to 30% in some implementations</li>
+                                <li><strong>Improved Safety:</strong> Real-time incident detection can decrease accident response times and prevent secondary incidents</li>
+                                <li><strong>Environmental Benefits:</strong> Smoother traffic flow reduces idling, lowering greenhouse gas emissions by 16-20%</li>
+                                <li><strong>Economic Efficiency:</strong> Reduced travel times and fuel consumption provide significant economic savings</li>
+                                <li><strong>Data-Driven Decisions:</strong> AI enables evidence-based urban planning and infrastructure investments</li>
+                                <li><strong>Adaptive Systems:</strong> Machine learning allows traffic systems to continuously improve based on new data</li>
+                                <li><strong>Enhanced Public Transport:</strong> AI can prioritize public transit, making it more efficient and attractive</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cons">
+                            <h3><i class="fas fa-thumbs-down"></i> Disadvantages</h3>
+                            <ul>
+                                <li><strong>High Implementation Costs:</strong> Initial setup and infrastructure requirements are substantial</li>
+                                <li><strong>Data Privacy Concerns:</strong> Extensive data collection raises issues about surveillance and personal privacy</li>
+                                <li><strong>Cybersecurity Risks:</strong> AI systems are vulnerable to hacking and data manipulation</li>
+                                <li><strong>Algorithmic Bias:</strong> AI may reinforce existing inequalities in transportation access</li>
+                                <li><strong>Technical Limitations:</strong> Performance can degrade in poor weather conditions or with insufficient data</li>
+                                <li><strong>Implementation Complexity:</strong> Integration with existing systems requires significant expertise and coordination</li>
+                                <li><strong>Job Displacement:</strong> Automation may reduce needs for certain traffic management roles</li>
+                                <li><strong>Digital Divide:</strong> Not all residents may benefit equally from high-tech solutions</li>
+                            </ul>
+                        </div>
+                    </div>   
+                </section>
+            </div>
+            
+            <!-- Sustainability Content -->
+            <div id="sustainability-content" class="page-content">
+                <section id="sustainability">
+                    <h2><i class="fas fa-tree"></i> Sustainability</h2>
+                    <div class="content">
+                        <p>
+                            After critical examination of all the suspicion areas, the literatures and case study analysis highlights that technological investments with great power is insufficient to withstand the vast areas of challenges with extravagant concerns. Several study has concluded that the smart city is not a natural sustainable city. Significant improvements are required in how AI is being developed and deployed to mitigate its negative calamities and externalities. Achieving a sustainable future and emerging as smarter cities requires human intelligence and oversight as democratic processes are not surpassed by the use of artificial Intelligence. AI is challenging the "raison d'être" of cities as economic hubs at present focusing on human labor creating as an urban function beyond human reliance on economies.
+                        </p>
+                        <a href="https://doi.org/10.3390/su12208548" class="btn" target="_blank">Read Research</a>
+
+                        <p>
+                            Regardless of many challenges and limitations, the use of AI in traffic management has effective links to all 
+                            <a href="https://www.un.org/sustainabledevelopment/sustainable-development-goals" target="_blank">17 SDGs</a> 
+                            in 
+                            <a href="https://docs.un.org/en/A/RES/70/1" target="_blank">2030 Agenda for sustainable development goals</a>.
+                            However, AI in traffic management can prioritize public transport, reduce the use of private vehicle, control air pollutants, and lowers GHG emissions, thereby ensuring healthy lives contributing towards specific SDGs such as:
+                        </p>
+                        <ol>
+                            <li>
+                                <a href="https://www.un.org/sustainabledevelopment/health" target="_blank">SDG Goal 3</a> 
+                                : Ensure healthy lives and promote well-being for all at all ages.
+                                <ul>
+                                    <li>Target 3.9: substantially reduce deaths/illnesses from hazardous chemicals and pollution by 2030 as AI in traffic management can prioritize public transport, reduce private vehicle use, control air pollutants, and lowers GHG emissions, thereby ensuring healthy lives.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="https://www.un.org/sustainabledevelopment/inequality" target="_blank">SDG Goal 10</a>
+                                : Reduce inequality within and among countries.
+                                <ul>
+                                    <li>Target 10.3: ensure equal opportunity and reduce inequalities of outcome, it can prioritize public transport more efficiently, making it cheaper and more accessible, improving road safety, and providing equal opportunities for people without cars.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Resources Content -->
+            <div id="resources-content" class="page-content">
+                <section id="references">
+                    <h2><i class="fas fa-book"></i> References and Further Reading</h2>
+                    <p>This section includes all references from the original report along with additional relevant sources:</p>
+                    
+                    <div class="reference">
+                        <p>Akinade, A. O., Adepoju, P. A., Ige, A. B., & Afolabi, A. I. (2024). Artificial intelligence in traffic management: A review of smart solutions and urban impact. <em>IRE Journals, 7(12)</em>. <a href="https://www.irejournals.com/formatedpaper/1705886.pdf" target="_blank">https://www.irejournals.com/formatedpaper/1705886.pdf</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Badidi, E. (2022). Edge AI and blockchain for smart sustainable cities: Promise and potential. <em>Sustainability, 14(13), 7609</em>. <a href="https://doi.org/10.3390/su14137609" target="_blank">https://doi.org/10.3390/su14137609</a></p>
+                    </div>
+                               
+                    <div class="reference">
+                        <p>ElSahly, O., & Abdelfatah, A. (2022). A systematic review of traffic incident detection algorithms. <em>Sustainability, 14(22), 14859</em>. <a href="https://doi.org/10.3390/su142214859" target="_blank">https://doi.org/10.3390/su142214859</a></p>
+                    </div>
+      
+                    <div class="reference">          
+                        <p>Gallego-Madrid, J., Sanchez-Iborra, R., Ruiz, P. M., & Skarmeta, A. F. (2021). Machine learning-based zero-touch network and service management: a survey. Digital Communications and Networks, 8(2), 105–123. <a href="https://doi.org/10.1016/j.dcan.2021.09.001" target="_blank">https://doi.org/10.1016/j.dcan.2021.09.001</a> </p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Long, K., Ma, C., Li, H., Li, Z., Huang, H., Shi, H., Huang, Z., Sheng, Z., Shi, L., Li, P., Chen, S., & Li, X. (2025). AI-enabled digital twin framework for safe and sustainable intelligent transportation. <em>Sustainability, 17(10), 4391</em>. <a href="https://doi.org/10.3390/su17104391" target="_blank">https://doi.org/10.3390/su17104391</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Mandal, V., Abu-Gyamfi, Y. O., Jajoo, P., & Maji, A. R. (2020). Artificial intelligence-enabled traffic monitoring system. <em>Sustainability, 12, 9177</em>. <a href="https://doi.org/10.3390/su12219177" target="_blank">https://doi.org/10.3390/su12219177</a></p>
+                    </div>
+                     
+                    <div class="reference">
+                        <p>Mohsen, B. M. (2024). AI-driven optimization of urban logistics in smart cities: Integrating autonomous vehicles and IoT for efficient delivery systems. <em>Sustainability, 16(24), 11265</em>. <a href="https://doi.org/10.3390/su162411265" target="_blank">https://doi.org/10.3390/su162411265</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Olayode, I. O., Tartibu, L. K., Okwu, M. O., & Severino, A. (2021). Comparative traffic flow prediction of heuristic ANN model and a hybrid ANN-PSO model in the traffic flow modelling of vehicles at a four-way signalized road intersection. <em>Sustainability, 13(19), 10704</em>. <a href="https://doi.org/10.3390/su131910704" target="_blank">https://doi.org/10.3390/su131910704</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Skoropad, V. N., Dedanski, S., Pantović, V., Injac, Z., Vujićić, S., Jovanović-Milenković, M., Jević, B., Lukić Vujadinović, V., Vidojević, D., & Bodolo, I. (2025). Dynamic traffic flow optimization using reinforcement learning and predictive analytics: A sustainable approach to improving urban mobility in the city of Belgrade. <em>Sustainability, 17(8), 3383</em>. <a href="https://doi.org/10.3390/su17083383" target="_blank">https://doi.org/10.3390/su17083383</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Skubis, I., Wolniak, R., & Grebski, W. W. (2024). AI and human-centric approach in smart cities management: Case studies from Silesian and Lesser Poland Voivodships. <em>Sustainability, 16(18), 8279</em>. <a href="https://doi.org/10.3390/su16188279" target="_blank">https://doi.org/10.3390/su16188279</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>United Nations. (2015). Transforming our world: The 2030 Agenda for Sustainable Development (A/RES/70/1). <a href="https://docs.un.org/en/A/RES/70/1" target="_blank">https://docs.un.org/en/A/RES/70/1</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Wang, K., Zhao, Y., Gangadhari, R. K., & Li, Z. (2021). Analyzing the adoption challenges of the Internet of Things (IoT) and artificial intelligence (AI) for smart cities in China. <em>Sustainability, 13(19), 10983</em>. <a href="https://doi.org/10.3390/su131910983" target="_blank">https://doi.org/10.3390/su131910983</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Yigitcanlar, T., & Cugurullo, F. (2020). The Sustainability of Artificial Intelligence: An Urbanistic Viewpoint from the Lens of Smart and Sustainable Cities. <em>Sustainability, 12(20), 8548</em>. <a href="https://doi.org/10.3390/su12208548" target="_blank">https://doi.org/10.3390/su12208548</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Zhang, M., Cui, Y., Jafari, A., & Ma, C. Z. (2020). Freeway short-term travel speed prediction based on data collection time horizons - A fast forest quantile regression approach. <em>Sustainability, 12(2), 646</em>. <a href="https://doi.org/10.3390/su12020646" target="_blank">https://doi.org/10.3390/su12020646</a></p>
+                    </div>
+                    
+                    <div class="reference">
+                        <p>Zhou, Y., Guo, X., Hou, F., & Wu, J. (2022). Review of intelligent road defects detection technology. <em>Sustainability, 14(10), 6306</em>. <a href="https://doi.org/10.3390/su14106306" target="_blank">https://doi.org/10.3390/su14106306</a></p>
+                    </div>
+                </section>
+
+                <section id="resources">
+                    <h2><i class="fas fa-lightbulb"></i> Additional Resources and Unique Approaches in Emerging Trends</h2>
+                    <p>
+                        Beyond traditional AI applications, several innovative approaches are emerging in traffic management: 
+                    </p>
+                    <div class="reference">
+                        <p><a href="https://medium.com/mr-plan-publication/decentralized-learning-architectures-for-privacy-preserving-ai-ensuring-data-security-and-ethical-7f9abc5e2a37" target="_blank">AI models across decentralized devices.</a></p>
+                        <p><a href="https://www.sciencedirect.com/journal/digital-communications-and-networks" target="_blank">X-Digital Communications and Networks</a></p>
+                        <p><a href="https://trid.trb.org/Results?txtKeywords=&specificTerms=926%C2%A151055%C2%A151084%C2%A12979%C2%A1110507%C2%A194475%C2%A15070%C2%A15424" target="_blank">Transportation Research Board. Artificial Intelligence and Advanced Computing Applications.</a></p>
+                        <p><a href="https://www.smartcitiescouncil.com/" target="_blank">Smart Cities Council.</a></p>
+                        <p><a href="https://ieee-itss.org/" target="_blank">IEEE Intelligent Transportation Systems Society.</a></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <footer>
+        <div class="footer-content">
+            <b><p>Krishna Prasad Adhikari®, student of Ara Institute of Canterbury | 11/2025</p></b>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const backToTopButton = document.querySelector('.back-to-top');
+            const navButtons = document.querySelectorAll('.btn-research');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            // Set active navigation button and show corresponding content
+            function setActivePage(pageId) {
+                // Remove active class from all buttons and contents
+                navButtons.forEach(btn => {
+                    btn.classList.remove('btn-active');
+                });
+                pageContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Add active class to current button and content
+                const activeButton = document.querySelector(`[data-page="${pageId}"]`);
+                const activeContent = document.getElementById(`${pageId}-content`);
+                
+                if (activeButton) activeButton.classList.add('btn-active');
+                if (activeContent) activeContent.classList.add('active');
+            }
+            
+            // Back to top functionality
+            function handleScroll() {
+                // Use both scrollY and pageYOffset for maximum compatibility
+                const scrollPosition = window.scrollY || window.pageYOffset;
+                
+                if (scrollPosition > 300) {
+                    backToTopButton.style.display = 'flex';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            }
+            
+            // Initialize scroll handler
+            window.addEventListener('scroll', handleScroll);
+            
+            // Back to top click handler
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Navigation button event listeners
+            navButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    setActivePage(pageId);
+                    
+                    // Scroll to top when changing pages
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Initial setup - check scroll position on load
+            handleScroll();
+            
+            // Debugging - log to console to verify script is running
+            console.log('Script loaded successfully');
+            console.log('Back to top button:', backToTopButton);
+        });
+    </script>
+</body>
+</html>
